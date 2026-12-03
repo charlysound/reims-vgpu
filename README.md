@@ -1,5 +1,7 @@
 # reims-vgpu
 
+> **Downstream progress — 3 December 2026:** [Tahoe native mesh shaders, preserved input/video fixes, qualification evidence and known limits](docs/progress/tahoe-native-mesh-2026-12-03/README.md). Experimental `development` snapshot.
+
 [![License: GPL-2.0-or-later OR LGPL-3.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later%20OR%20LGPL--3.0--or--later-blue.svg)](LICENSE) [![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/D2AM9mrDgs)
 
 > **Beta.** reims-vgpu has largely stabilized. We're now working through differences between

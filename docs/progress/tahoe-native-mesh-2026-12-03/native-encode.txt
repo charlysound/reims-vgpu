@@ -1,0 +1,20 @@
+Encoder h264 hardware=true
+PASS: codec=h264 frames=60 errors=0 completion=0
+Encoder hevc hardware=true
+PASS: codec=hevc frames=60 errors=0 completion=0
+Encoder h264 hardware=true
+PASS: codec=h264 frames=60 errors=0 completion=0
+Encoder hevc hardware=true
+PASS: codec=hevc frames=60 errors=0 completion=0
+Encoder h264 hardware=true
+PASS: codec=h264 frames=60 errors=0 completion=0
+Encoder hevc hardware=true
+PASS: codec=hevc frames=60 errors=0 completion=0
+Encoder h264 hardware=true
+PASS: codec=h264 frames=60 errors=0 completion=0
+Encoder h264 hardware=true
+Direct VTMetal GPU seconds=0.004032, CPU read locks of output=0
+PASS: codec=h264 frames=60 errors=0 completion=0
+Encoder hevc hardware=true
+Direct VTMetal GPU seconds=0.004022, CPU read locks of output=0
+PASS: codec=hevc frames=60 errors=0 completion=0

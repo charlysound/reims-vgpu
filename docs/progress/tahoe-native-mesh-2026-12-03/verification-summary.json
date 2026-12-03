@@ -1,0 +1,41 @@
+{
+  "native_gpu": "RX6800XT, RADV25.2.8, Tahoe26.6.2 (25G83), x86_64, single1080p screen",
+  "host_kernel": "7.3.7-reims-metal3-rt PREEMPT_RT",
+  "host_cpu_configuration_changed": false,
+  "vm_memory_gib": 16,
+  "vm_vcpus": 18,
+  "microphone": "excluded",
+  "software_gates": [
+    {
+      "requirement": "runtime_core_suite",
+      "status": "verified",
+      "detail": "All3673corecases covered by full3667pass+6SSHtransportfailures followed by6/6passing focusedrerun on sameRustsource.35skips identified,notpassed."
+    },
+    {
+      "requirement": "validation_conformance",
+      "status": "verified",
+      "detail": "Full2356passed+3fixedmetadatafailures+formerlyunobservedlastcasecoveredbyfocusedreruns; allworkspace doctestsand11CPUmesh executioncasespass. See state gate provenance."
+    },
+    {
+      "requirement": "goldens",
+      "status": "verified",
+      "detail": "Complete3600rowsx15profiles regenerated withgenuineAppleassembler,noskippedfixture;720outputcellsmeshfamilyonly,other53280unchanged."
+    },
+    {
+      "requirement": "public_api_and_capability_audits",
+      "status": "verified",
+      "detail": "FinalClippy/devtools,APIreference,refusalreach/basis,Metalcoverage/conformancecoverageandbindingcensuscurrent;productionallfeature/GPUcfgClippygates recorded separately."
+    },
+    {
+      "requirement": "reims_check",
+      "status": "verified_with_existing_failures",
+      "detail": "Fullxtaskcheckran;2997/3000tests pass.ThreefailuresalsoreproducebeforemeshwithsameCPUICD;allClippygatesfixed/passedseparately. No all-green claim."
+    },
+    {
+      "requirement": "release_translation_bounds",
+      "status": "verified",
+      "detail": "45optimizedownedpipelines,15cases/3queryprofiles,largestpublicmeshinput87225B;worst52.3ms,entirebatchpeak91521024B,zeroOOM/maxeventsunder20s/500MiBceilings."
+    }
+  ],
+  "qualification_is_local": "Summaries of recorded local runs; not GitHub CI or a cross-platform certification. Full operational logs remain private."
+}

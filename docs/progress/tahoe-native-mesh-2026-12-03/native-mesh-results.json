@@ -1,0 +1,68 @@
+[
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 3,
+    "objectThreads": 1024,
+    "mode": "triangle",
+    "meshGrid": 1048576,
+    "meshThreads": 256,
+    "mismatches": 0,
+    "seconds": 0.06852900000000517
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 3,
+    "objectThreads": 1024,
+    "mode": "grid",
+    "meshGrid": 1048576,
+    "meshThreads": 256,
+    "mismatches": 0,
+    "seconds": 0.06531400000000076
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 3,
+    "objectThreads": 0,
+    "mode": "writer",
+    "meshGrid": 1048576,
+    "meshThreads": 256,
+    "mismatches": 0,
+    "seconds": 0.06985499999999689
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 4,
+    "mode": "memory",
+    "mismatches": 0
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 6,
+    "mode": "partial",
+    "mismatches": 0
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 4,
+    "mode": "fold",
+    "mismatches": 0
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 3,
+    "mode": "quad",
+    "mismatches": 0
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 2,
+    "mode": "simd",
+    "mismatches": 0
+  },
+  {
+    "device": "AMD - AMD Radeon RX 6800 XT (RADV NAVI21)",
+    "passes": 2,
+    "mode": "grids",
+    "mismatches": 0
+  }
+]

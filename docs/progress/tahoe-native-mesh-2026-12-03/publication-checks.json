@@ -1,0 +1,14 @@
+{
+  "locked_cargo_metadata": "passed",
+  "runtime_git_commit": "ee0737b246e828887ba1fb599876096197c087bd",
+  "runtime_tree": "a19fc6b33ca82ad9d6b154d18f3dfe1529799af8",
+  "resolved_crates": [
+    "metal2vulkan",
+    "metal2vulkan-air",
+    "metal2vulkan-devtools",
+    "metal2vulkan-runtime"
+  ],
+  "local_sibling_overrides": false,
+  "publication_source_changes": "Only public dependency metadata and documentation; no Rust/C implementation changes after recorded qualification.",
+  "native_runs_reused": "Installed-source qualification reused by exact implementation source equivalence; no fresh native run or new installed binary claimed."
+}

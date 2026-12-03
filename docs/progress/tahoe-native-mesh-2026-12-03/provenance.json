@@ -1,0 +1,46 @@
+{
+  "validated_local_source": {
+    "runtime": "d26b3cbe01669894959cdb96e8627a81d79d4b6a",
+    "qemu": "56b6ce9a5f8659bb2c434ea56563299959e22534",
+    "reims": "f48d5a67a414662893d44f2ca531076016d67610"
+  },
+  "public_source_snapshots": {
+    "runtime": "ee0737b246e828887ba1fb599876096197c087bd",
+    "qemu": "231725da7e673a1c695c241d051b405795be2810",
+    "reims": "37632012a6d1bf96eadf0430e4e0722212ba79ca"
+  },
+  "source_trees": {
+    "runtime": "a19fc6b33ca82ad9d6b154d18f3dfe1529799af8",
+    "qemu": "5f36f6fba0c229ecadd344224fe9ae735af07966",
+    "reims": "b31e392e1b6c72912a0e4e134e3676018e3a87f0"
+  },
+  "originally_native_tested_build_sources": {
+    "runtime": "eb16de65c3ea79c4ea614de587c4a3705cfa4207",
+    "reims": "7a2466725d574adf6853bb093f732f5529c259c5"
+  },
+  "later_source_differences": "Runtime docs/tests/fixture tools; Reims cfg(test) pixel reading only. Production source equivalence reviewed before final native qualification.",
+  "native_tested_binaries_sha256": {
+    "qemu-system-x86_64": "1a1903ddb13e3d67a026f6dd1222ed9e4535ffd546c7e29dc6817293ab22dde0",
+    "reims-vgpu-compile": "d3ba6782f49729763eb25dabae84f6dc41cce05d2d0d1e8374b2fe21e75a4f0c"
+  },
+  "public_integration_changes": [
+    ".cargo/config.toml removes local path patches",
+    "Cargo.toml and dev-dependency pin exact public runtime revision",
+    "Cargo.lock records those git sources",
+    ".gitmodules and vendor/qemu pin the public QEMU equivalent",
+    "README progress link and authored public report/probes"
+  ],
+  "public_identity": "charlysound GitHub no-reply; local commit history unchanged",
+  "report_inputs_sha256": {
+    "audio-output.json": "148d6e29a224c320ce4fc59ba88ae7d7650ad5cfa8195aef1f4680eef6c6117f",
+    "cadence-results.json": "9e00127ce1b85eff3a22701c12935ab7cd7212ae86067ee5ade8592e63ce3c59",
+    "dock-results.json": "cbdf44c02be9bacb7e09f261e8d54b79dabcbbf2e93cf96497fa17104a099742",
+    "input-results.json": "190cf335d5148e162deb0b28f7479e98f0f9b2cd35ec408a734ab216eca7a1ae",
+    "mesh-advanced-probe.m": "78bcf216720f84bd84fff6a451adadbc0a22554f89bfa59b480f9bf9f6c6db8b",
+    "mesh-probe.m": "471cc5b1c74492bc36d96c222d9fa9eb7cb6704fae78fa76c60d85f24ec663ab",
+    "native-mesh-results.json": "3dee4ef77c03795ea984cddfd2d032277e61e059c82f6c7ed9bcc4dbbad218e8",
+    "verification-summary.json": "26e4a423a8acde04a4addc70df3e49af813adc4968276cf9b8089eeef2870bc7",
+    "video-quality.json": "0446081af0c5875f67fc610f69a4759867a9153206fdf415c34635f838f36fa4",
+    "native-encode.txt": "0ab5f0a403c7f96aa5258878ccd119095272be7f323d31b7d5a0463c9b58364c"
+  }
+}

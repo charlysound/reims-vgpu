@@ -1,0 +1,15 @@
+{
+  "first_click_forwarded": true,
+  "single_down_event": true,
+  "keyboard_after_single_click": true,
+  "fullscreen_exit": true,
+  "pointer_can_leave": true,
+  "fullscreen_reentry": true,
+  "right_edge_frame": [
+    960.0,
+    76.0,
+    960.0,
+    974.0
+  ],
+  "right_edge_tiling": true
+}

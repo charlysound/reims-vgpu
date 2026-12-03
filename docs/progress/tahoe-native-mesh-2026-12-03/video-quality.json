@@ -1,0 +1,74 @@
+[
+  {
+    "case": "nv12",
+    "psnr_db": 58.820385,
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "nv12",
+    "psnr_db": 72.623058,
+    "codec_name": "hevc",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "cpu",
+    "psnr_db": 58.820385,
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "cpu",
+    "psnr_db": 72.623058,
+    "codec_name": "hevc",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "color",
+    "psnr_db": 41.112145,
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "color",
+    "psnr_db": 41.50208,
+    "codec_name": "hevc",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "aligned",
+    "psnr_db": 58.820385,
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "direct-color",
+    "psnr_db": 41.112145,
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  },
+  {
+    "case": "direct-color",
+    "psnr_db": 41.50208,
+    "codec_name": "hevc",
+    "width": 1920,
+    "height": 1080,
+    "nb_read_frames": "60"
+  }
+]

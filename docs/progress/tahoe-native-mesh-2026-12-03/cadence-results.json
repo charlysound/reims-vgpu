@@ -1,0 +1,77 @@
+{
+  "duration_seconds": 22,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "screens": 1,
+  "same_nvme_child_disk": true,
+  "governor_modified": false,
+  "old_engine": {
+    "reads": 2736,
+    "valid": 2736,
+    "changes": 1239,
+    "distinct_per_s": 56.31818181818182,
+    "app_draws_per_s": 59.27245585634019,
+    "source_ids_in_span": 1304,
+    "nonmonotonic": 0,
+    "observed_p99_ms": 42.52610172,
+    "interval_p99_bounds_ms": [
+      30.133985929999998,
+      56.47085242
+    ],
+    "largest_observed_plateau_ms": 158.738123,
+    "largest_plateau_lower_bound_ms": 148.955604,
+    "max_read_interval_ms": 115.314774,
+    "max_query_ms": 109.499622
+  },
+  "mesh_comparison": {
+    "reads": 2749,
+    "valid": 2749,
+    "changes": 1294,
+    "distinct_per_s": 58.81818181818182,
+    "app_draws_per_s": 59.81797943764337,
+    "source_ids_in_span": 1317,
+    "nonmonotonic": 0,
+    "observed_p99_ms": 31.98432936,
+    "interval_p99_bounds_ms": [
+      21.994072959999997,
+      41.98823828
+    ],
+    "largest_observed_plateau_ms": 79.192253,
+    "largest_plateau_lower_bound_ms": 69.412247,
+    "max_read_interval_ms": 14.518052,
+    "max_query_ms": 8.987931
+  },
+  "main_mesh": {
+    "reads": 2750,
+    "valid": 2750,
+    "changes": 1233,
+    "distinct_per_s": 56.04545454545455,
+    "app_draws_per_s": 59.99022979757087,
+    "source_ids_in_span": 1321,
+    "nonmonotonic": 0,
+    "observed_p99_ms": 39.93242583,
+    "interval_p99_bounds_ms": [
+      30.09444824,
+      49.77401463
+    ],
+    "largest_observed_plateau_ms": 40.325675,
+    "largest_plateau_lower_bound_ms": 30.33155,
+    "max_read_interval_ms": 14.947307,
+    "max_query_ms": 7.238081
+  },
+  "paired_checks": {
+    "frame_rate_retained": true,
+    "all_markers_valid": true,
+    "p99_retained": true,
+    "max_pause_retained": true
+  },
+  "main_checks": {
+    "rate_retained": true,
+    "all_markers_valid": true,
+    "p99_retained": true,
+    "max_pause_retained": true
+  },
+  "scope": "One authored motion scene, current CPU settings. X11 observation intervals include sampling latency; no universal FPS guarantee."
+}
