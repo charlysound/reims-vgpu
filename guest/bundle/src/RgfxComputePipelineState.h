@@ -15,7 +15,7 @@
 #ifndef RGFX_COMPUTE_PIPELINE_STATE_H_
 #define RGFX_COMPUTE_PIPELINE_STATE_H_
 
-#import <Metal/Metal.h>
+#import "RgfxMetalSDK.h"
 
 #import "RgfxResource.h"
 

@@ -594,6 +594,9 @@ struct Context {
 	// An HEVC encode context's last frame sent, which the plug-in may code again in its place
 	// (hevcCodesAgain); none before its first, and after a frame the host failed.
 	HevcLast hevc_last{};
+	// The HEVC SPS's visible size, retained for pictures that omit its headers,
+	// which can arrive with or without coding-block padding. Protected by schedule.
+	uint32_t hevc_width = 0, hevc_height = 0;
 	// Whether its first output surface's layout was logged (outputSaid).
 	std::atomic<bool> output_said{false};
 };
@@ -1391,24 +1394,72 @@ bool encodeSettings(Context *context, const uint8_t *P, IOSurfaceRef source,
 // drops NAL units of other types. Its own parameter sets and slice headers in the command are
 // for a driver that codes under them; the host codes under its own, which the format description
 // then carries.
-constexpr size_t kHevcPoc = 0x004, kHevcSource = 0x010, kHevcNalType = 0x33c, kHevcBegin = 0x3a0,
+constexpr size_t kHevcPoc = 0x004, kHevcSource = 0x010, kHevcSps = 0x320,
+                 kHevcNalType = 0x33c, kHevcBegin = 0x3a0,
                  kHevcEnd = 0x3a8, kHevcQp = 0x3d8;
 constexpr uint32_t kHevcBitstreamPool = 0;
 
 // The settings the host encodes the HEVC frame of command parameters `P` with, from its source
-// `source`, into `out`: the source's size, format and range, Main from a '420v' or '420f' source
+// `source`, into `out`: the SPS's visible size, the source's format and range, Main from a '420v' or '420f' source
 // and Main 10 from an 'x420' or 'xf20' one, and a constant QP, the one the plug-in chose for the
 // picture; the plug-in's NAL types make every keyframe. False, logged once a reason, where the
 // host does not encode it so.
-bool encodeHevcSettings(const uint8_t *P, IOSurfaceRef source, RgfxVideoEncodeSettings *out)
+bool encodeHevcSettings(Context *context, const uint8_t *P, IOSurfaceRef source,
+                        RgfxVideoEncodeSettings *out)
 {
 	const RgfxVideoCodecCaps *caps = hevcEncoder();
 	const OSType format = IOSurfaceGetPixelFormat(source);
 	const bool deep = format == 'x420' || format == 'xf20';
 	const uint32_t profile = deep ? RGFX_VIDEO_HEVC_MAIN_10 : RGFX_VIDEO_HEVC_MAIN;
 	const uint32_t layout = deep ? RGFX_VIDEO_FORMAT_P010 : RGFX_VIDEO_FORMAT_NV12;
-	const uint32_t width = (uint32_t)IOSurfaceGetWidth(source),
-	               height = (uint32_t)IOSurfaceGetHeight(source);
+	const uint32_t sourceWidth = (uint32_t)IOSurfaceGetWidth(source),
+	               sourceHeight = (uint32_t)IOSurfaceGetHeight(source);
+	uint32_t width = sourceWidth, height = sourceHeight;
+	// AppleGVAHEVCEncoder c1ece61d (macOS 26.6.2): its controller passes
+	// its SPS to the Intel driver, which writes that pointer at P+0x320
+	// when it sends headers. The source can include padding (1088 rows
+	// for 1080p). Encode its top-left visible rectangle so the host's SPS
+	// retains that crop; a later picture without headers keeps this size.
+	const auto *sps = (const rgfx::video::h265::Sps *)u64At(P, kHevcSps);
+	if (sps) {
+		static std::atomic<bool> described;
+		if (!described.exchange(true))
+			os_log(rgfxLog(), "RGFX: video: HEVC dimensions source %{public}ux%{public}u "
+			       "context %{public}ux%{public}u SPS %{public}ux%{public}u chroma %{public}u "
+			       "crop %{public}u [%{public}u,%{public}u,%{public}u,%{public}u]",
+			       sourceWidth, sourceHeight, context->width, context->height,
+			       sps->pic_width_in_luma_samples, sps->pic_height_in_luma_samples,
+			       sps->chroma_format_idc, sps->conformance_window_flag,
+			       sps->conf_win_left_offset, sps->conf_win_right_offset,
+			       sps->conf_win_top_offset, sps->conf_win_bottom_offset);
+		const uint64_t right = sps->conformance_window_flag ? 2ull * sps->conf_win_right_offset : 0;
+		const uint64_t bottom = sps->conformance_window_flag ? 2ull * sps->conf_win_bottom_offset : 0;
+		if (sps->chroma_format_idc != 1 || sps->separate_colour_plane_flag ||
+		    right >= sps->pic_width_in_luma_samples || bottom >= sps->pic_height_in_luma_samples ||
+		    (sps->conformance_window_flag &&
+		     (sps->conf_win_left_offset || sps->conf_win_top_offset)) ||
+		    sps->pic_width_in_luma_samples - right > sourceWidth ||
+		    sps->pic_height_in_luma_samples - bottom > sourceHeight) {
+			static std::atomic<bool> said;
+			if (!said.exchange(true))
+				os_log_error(rgfxLog(), "RGFX: video: HEVC source %{public}ux%{public}u, SPS "
+				             "%{public}ux%{public}u chroma %{public}u, crop %{public}u "
+				             "[%{public}u,%{public}u,%{public}u,%{public}u] refused",
+				             sourceWidth, sourceHeight, sps->pic_width_in_luma_samples,
+				             sps->pic_height_in_luma_samples, sps->chroma_format_idc,
+				             sps->conformance_window_flag, sps->conf_win_left_offset,
+				             sps->conf_win_right_offset, sps->conf_win_top_offset,
+				             sps->conf_win_bottom_offset);
+			return false;
+		}
+		width = sps->pic_width_in_luma_samples - (uint32_t)right;
+		height = sps->pic_height_in_luma_samples - (uint32_t)bottom;
+	} else if (context->hevc_width) {
+		if (context->hevc_width > sourceWidth || context->hevc_height > sourceHeight)
+			return false;
+		width = context->hevc_width;
+		height = context->hevc_height;
+	}
 	if (!caps || !(deep || format == '420v' || format == '420f') || !(caps->profiles & profile) ||
 	    !(caps->formats & layout) || width % 2 || height % 2 ||
 	    !rgfx::video::sizeTaken(caps, width, height)) {
@@ -1426,6 +1477,8 @@ bool encodeHevcSettings(const uint8_t *P, IOSurfaceRef source, RgfxVideoEncodeSe
 	s.quality = 50;
 	s.rate_control = RGFX_VIDEO_RATE_CQP;
 	s.qp_i = s.qp_p = s.qp_b = std::min<uint32_t>(u32At(P, kHevcQp), 51);
+	context->hevc_width = width;
+	context->hevc_height = height;
 	*out = s;
 	return true;
 }
@@ -1446,7 +1499,7 @@ void *encodeHevcFrame(Context *context, const uint8_t *P)
 	}
 	rgfx::video::Encode e = {};
 	e.source = source;
-	if (!encodeHevcSettings(P, source, &e.settings))
+	if (!encodeHevcSettings(context, P, source, &e.settings))
 		return nullptr;
 	// An IRAP picture (BLA, IDR or CRA) the plug-in asks for is a keyframe; the host makes no other.
 	const uint32_t nal = u32At(P, kHevcNalType);

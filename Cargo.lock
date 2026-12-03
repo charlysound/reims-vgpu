@@ -228,6 +228,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "metal2vulkan-devtools"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "sha2 0.11.1",
+ "windows-sys",
+]
+
+[[package]]
 name = "metal2vulkan-runtime"
 version = "0.2.0"
 dependencies = [
@@ -480,6 +489,7 @@ dependencies = [
  "log",
  "mach2",
  "metal2vulkan",
+ "metal2vulkan-devtools",
  "metal2vulkan-runtime",
  "objc2",
  "objc2-foundation",

@@ -2286,6 +2286,56 @@ void checkHevcEncodeFrames()
 // Both of two retries in a row are in place, and so is the retry of the P picture right after an
 // IDR picture. After a frame the host failed, the next frame sent is a new one, whatever its order
 // count and surface.
+// The Intel plug-in puts its SPS at P+0x320 when it sends headers. Its surface
+// includes coding-block padding; subsequent pictures can omit the SPS.
+void checkHevcVisibleSize()
+{
+	g_hostEncodes = true;
+	g_encodeRates = 1u << RGFX_VIDEO_RATE_CQP;
+	g_encodes.clear();
+	g_encodeWork.clear();
+	CHECK(allocate(g_driver, 0, 0x1000) != 0, "the bitstream buffer refused");
+	IOSurfaceRef source = canvas(1920, 1080, '420v');
+	IOSurfaceRef padded = canvas(1920, 1088, '420v');
+	void *context = nullptr;
+	CHECK(makeEncode(&context, 1920, 1088, kEncodeHevc) == kOk, "HEVC padded context");
+	static rgfx::video::h265::Sps sps;
+	sps = {};
+	sps.chroma_format_idc = 1;
+	sps.pic_width_in_luma_samples = 1920;
+	sps.pic_height_in_luma_samples = 1088;
+	sps.conformance_window_flag = 1;
+	sps.conf_win_bottom_offset = 4;
+	const auto *header = &sps;
+	const uint8_t bytes[] = {0, 0, 0, 1, 0x02, 0x01, 0xd0, 0x2a, 0x05};
+	g_accessUnit.assign(bytes, bytes + sizeof bytes);
+	for (uint32_t poc = 0; poc < 2; ++poc) {
+		HevcEncode e(poc == 0 ? source : padded, poc == 0 ? 19 : 1, 30, poc);
+		if (poc == 0)
+			std::memcpy(e.parameters + 0x320, &header, sizeof header);
+		void *token = nullptr;
+		CHECK(scheduleHevcEncode(context, e, &token) == kOk && token, "cropped HEVC schedule");
+		CHECK(g_encodes.back().settings.width == 1920 && g_encodes.back().settings.height == 1080,
+		      "HEVC visible size at picture %u: %ux%u", poc,
+		      g_encodes.back().settings.width, g_encodes.back().settings.height);
+		CHECK(queryEncode(token) == kQueryDone, "cropped HEVC completion");
+	}
+	sps.conf_win_bottom_offset = 600;
+	HevcEncode bad(source, 19, 30, 2);
+	std::memcpy(bad.parameters + 0x320, &header, sizeof header);
+	void *token = nullptr;
+	const size_t sent = g_encodes.size();
+	CHECK(scheduleHevcEncode(context, bad, &token) == kNotSent && g_encodes.size() == sent,
+	      "a crop outside the padded source was sent");
+	ContextDelete del = {1, 0, &context};
+	CHECK(call(kDeleteContexts, &del) == kOk, "DeleteContexts");
+	CHECK(callOn(g_driver, kFreeBitstreamBufferPool, (const void *)0) == kOk,
+	      "FreeBitstreamBufferPool");
+	CFRelease(source);
+	CFRelease(padded);
+	g_encodeRates = 1u << RGFX_VIDEO_RATE_CQP | 1u << RGFX_VIDEO_RATE_VBR;
+}
+
 void checkHevcCodesAgain()
 {
 	g_hostEncodes = true;
@@ -2394,6 +2444,7 @@ int main(int argc, char **argv)
 	RUN(checkPixelPools);
 	RUN(checkEncodeFrames);
 	RUN(checkHevcEncodeFrames);
+	RUN(checkHevcVisibleSize);
 	RUN(checkHevcCodesAgain);
 	std::printf("video_driver_tests: %d checks passed\n", g_checks);
 	return 0;

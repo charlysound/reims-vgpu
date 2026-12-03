@@ -24,7 +24,7 @@
 #define RGFX_TEXTURE_H_
 
 #import <IOSurface/IOSurfaceRef.h>
-#import <Metal/Metal.h>
+#import "RgfxMetalSDK.h"
 
 #import "RgfxResource.h"
 

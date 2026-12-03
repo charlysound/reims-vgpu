@@ -33,7 +33,7 @@
 #define RGFX_METAL_PRIVATE_H_
 
 #import <Foundation/Foundation.h>
-#import <Metal/Metal.h>
+#import "RgfxMetalSDK.h"
 #import <mach/mach_port.h>
 
 // measured: macOS 27 Metal.framework — the root of the private Metal device class

@@ -53,7 +53,7 @@
 #ifndef RGFX_COMMAND_OBJECTS_H_
 #define RGFX_COMMAND_OBJECTS_H_
 
-#import <Metal/Metal.h>
+#import "RgfxMetalSDK.h"
 
 #import "RgfxResource.h"
 
